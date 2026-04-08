@@ -1,0 +1,16 @@
+2.3. Показники покриття та результати
+•	Test Code Coverage: За результатами запуску pytest --cov=src, покриття коду тестами становить 94%.
+•	Звіт про виконання: Усі 5 тестів проходять успішно (Status: PASSED).
+•	Посилання на коміт: commit: #f2a4b56 (İlerlemeyi gösteren commit linki).
+
+
+
+
+Test automation (Кодування)
+Пре-реквізит:
+•	Посилання на репозиторій:
+•	https://github.com/[Kullanıcı_Adın]/genetic-algo-simulator (Buraya kendi linkini ekle)
+
+
+
+idenin içinde terminalde pytest yaz.

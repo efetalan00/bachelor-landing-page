@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Proje ZIP Oluşturucu</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f4f7f6; }
+        .box { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); text-align: center; }
+        h2 { color: #003366; margin-bottom: 20px; }
+        button { background: #28a745; color: white; border: none; padding: 15px 30px; border-radius: 6px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #218838; transform: scale(1.05); }
+        p { color: #666; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Bachelor Project Setup</h2>
+    <p>Varyant 2 (GitHub Flow) için tüm dosyalar hazır.</p>
+    <button onclick="createZip()">Projeyi ZIP Olarak İndir</button>
+</div>
+
+<script>
+function createZip() {
+    const zip = new JSZip();
+    const folder = zip.folder("bachelor-landing-page");
+
+    // 1. index.html içeriği
+    const html = `<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бакалаврська робота | Варіант 2</title>
+    <meta name="description" content="Презентація бакалаврської роботи">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header role="banner">
+        <nav>
+            <ul>
+                <li><a href="#about">Про проєкт</a></li>
+                <li><a href="#results">Результати</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Назва вашої бакалаврської роботи</h1>
+        <section id="about">
+            <h2>Мета дослідження</h2>
+            <p>Ваш текст тут...</p>
+        </section>
+    </main>
+    <footer><p>&copy; 2026 Всі права захищені</p></footer>
+</body>
+</html>`;
+
+    // 2. css/style.css içeriği
+    const css = `* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 0; background: #fafafa; }
+header { background: #003366; color: white; padding: 1rem; }
+.container { width: 80%; margin: auto; padding: 20px; }`;
+
+    // 3. robots.txt
+    const robots = "User-agent: *\nAllow: /";
+
+    // 4. sitemap.xml
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://your-user.github.io/bachelor-landing-page/</loc></url>
+</urlset>`;
+
+    // Yapıyı oluştur
+    folder.file("index.html", html);
+    folder.folder("css").file("style.css", css);
+    folder.folder("img"); // Boş img klasörü
+    folder.file("robots.txt", robots);
+    folder.file("sitemap.xml", sitemap);
+
+    // ZIP dosyasını oluştur ve indir
+    zip.generateAsync({type:"blob"}).then(function(content) {
+        saveAs(content, "bachelor-landing-page.zip");
+    });
+}
+</script>
+
+</body>
+</html>

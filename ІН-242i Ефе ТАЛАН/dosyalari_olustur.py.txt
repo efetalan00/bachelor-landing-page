@@ -1,0 +1,73 @@
+import os
+
+# Klasör yapısını tanımla
+folders = ['src', 'tests']
+for folder in folders:
+    if not os.path.exists(folder):
+        os.makedirs(folder)
+
+# ga_engine.py içeriği
+ga_engine_content = """import random
+
+class GeneticAlgorithm:
+    def __init__(self, pop_size=10, mutation_rate=0.1):
+        if not (0.0 <= mutation_rate <= 1.0):
+            raise ValueError("Mutation rate must be between 0 and 1")
+        self.pop_size = pop_size
+        self.mutation_rate = mutation_rate
+        self.genome_length = 8
+        self.population = [[random.randint(0, 1) for _ in range(8)] for _ in range(pop_size)]
+
+    def calculate_fitness(self, individual):
+        return sum(individual)
+
+    def mutate(self, individual):
+        return [1-g if random.random() < self.mutation_rate else g for g in individual]
+
+    def crossover(self, p1, p2):
+        pt = random.randint(1, 7)
+        return p1[:pt] + p2[pt:]
+
+    def select_parents(self):
+        return random.sample(self.population, 2)
+"""
+
+# test_ga_engine.py içeriği
+test_content = """import pytest
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+from src.ga_engine import GeneticAlgorithm
+
+@pytest.fixture
+def ga():
+    return GeneticAlgorithm(pop_size=10, mutation_rate=0.1)
+
+def test_calculate_fitness(ga):
+    assert ga.calculate_fitness([1, 1, 1, 0, 0, 0, 0, 0]) == 3
+
+def test_population_size():
+    assert len(GeneticAlgorithm(pop_size=50).population) == 50
+
+def test_crossover_length(ga):
+    assert len(ga.crossover([1]*8, [0]*8)) == 8
+
+def test_invalid_mutation():
+    with pytest.raises(ValueError):
+        GeneticAlgorithm(mutation_rate=5.0)
+
+def test_selection_count(ga):
+    assert len(ga.select_parents()) == 2
+"""
+
+# Dosyaları yaz
+with open('src/ga_engine.py', 'w', encoding='utf-8') as f:
+    f.write(ga_engine_content)
+
+with open('tests/test_ga_engine.py', 'w', encoding='utf-8') as f:
+    f.write(test_content)
+
+with open('.gitignore', 'w') as f:
+    f.write("__pycache__/\\n.pytest_cache/\\n.venv/")
+
+print("Klasör yapısı ve dosyalar başarıyla oluşturuldu!")

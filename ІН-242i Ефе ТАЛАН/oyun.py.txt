@@ -1,0 +1,53 @@
+import random
+
+class Karakter:
+    def __init__(self, isim, can, saldiri):
+        self.isim = isim
+        self.can = can
+        self.saldiri = saldiri
+        self.level = 1
+        self.xp = 0
+
+    def saldir(self, rakip):
+        hasar = random.randint(self.saldiri - 2, self.saldiri + 2)
+        rakip.can -= hasar
+        print(f"{self.isim} {hasar} hasar verdi!")
+
+    def hayatta_mi(self):
+        return self.can > 0
+
+def dusman_olustur():
+    dusmanlar = [
+        Karakter("Goblin", 50, 8),
+        Karakter("Ork", 80, 12),
+        Karakter("Ejderha", 120, 18)
+    ]
+    return random.choice(dusmanlar)
+
+def savas(oyuncu, dusman):
+    print(f"\n⚔️ {oyuncu.isim} vs {dusman.isim} başladı!")
+
+    while oyuncu.hayatta_mi() and dusman.hayatta_mi():
+        print(f"\nSenin canın: {oyuncu.can}")
+        print(f"Düşman can: {dusman.can}")
+
+        print("1- Saldır")
+        secim = input("Seçim: ")
+
+        if secim == "1":
+            oyuncu.saldir(dusman)
+
+        if dusman.hayatta_mi():
+            dusman.saldir(oyuncu)
+
+    if oyuncu.hayatta_mi():
+        print("🎉 Kazandın!")
+    else:
+        print("💀 Kaybettin!")
+
+# Oyun başlat
+oyuncu = Karakter("Kahraman", 100, 12)
+
+while oyuncu.hayatta_mi():
+    dusman = dusman_olustur()
+    savas(oyuncu, dusman)
